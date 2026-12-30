@@ -4,12 +4,11 @@ resolver = "3"
 
 [package]
 name = "libnfc"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
 description = "Pure-Rust NFC Forum NDEF codec, Type 2/4 Tag framing, ISO/IEC 7816-4 APDU & ATR parser, and dynamic PC/SC smart-card reader bridge"
-homepage = "https://github.com/honsunrise/libnfc"
 repository = "https://github.com/honsunrise/libnfc"
 keywords = ["nfc", "ndef", "apdu", "pcsc", "smartcard"]
 categories = ["encoding", "hardware-support", "parser-implementations"]
@@ -29,7 +28,7 @@ default = []
 nsh = ["dep:nsh-core"]
 
 [dependencies]
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 serde = { version = "1", features = ["derive"] }
 
 [target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
