@@ -1,0 +1,44 @@
+[package]
+name = "nsh-nfc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Pure-Rust NFC Forum NDEF codec, ISO/IEC 7816-4 APDU & Type 4 Tag engine, and dynamic PC/SC reader bridge for Native Shell"
+homepage = "https://github.com/honsunrise/libnfc"
+repository = "https://github.com/honsunrise/libnfc"
+keywords = ["nsh", "nshm", "nfc", "ndef", "pcsc"]
+categories = ["encoding", "hardware-support", "parser-implementations"]
+readme = "../../README.md"
+include = [
+  "/src/**",
+  "/tests/**",
+  "/examples/nfc-studio/*.ts",
+  "/examples/nfc-studio/*.tsx",
+  "/examples/nfc-studio/*.json",
+  "/LICENSE-APACHE",
+  "/Cargo.toml",
+  "/nsh.json",
+]
+
+[features]
+default = ["nsh"]
+nsh = ["dep:nsh-core", "libnfc/nsh"]
+
+[dependencies]
+libnfc = { version = "=0.1.0", path = "../..", default-features = false }
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
+nsh-core = { version = "0.11.1", features = ["declarations"] }
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", features = ["bundle"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"

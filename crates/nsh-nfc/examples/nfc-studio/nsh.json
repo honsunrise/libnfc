@@ -1,0 +1,15 @@
+{
+  "name": "nsh-nfc-studio-example",
+  "id": "dev.nsh.nfc.example.studio",
+  "version": "1.0.0",
+  "build": 1,
+  "capabilities": {
+    "windows": true,
+    "application": true
+  },
+  "dependencies": {
+    "nsh-nfc": {
+      "path": "../.."
+    }
+  }
+}
